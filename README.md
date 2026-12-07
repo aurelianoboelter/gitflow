@@ -97,3 +97,68 @@ git flow hotfix finish 1.1.1
 ```bash
 git log --oneline --graph --all --decorate
 ```
+
+## Começando a usar
+
+```bash
+
+# 1. Ignorar mudanças de permissão de arquivo (o Windows altera sozinho)
+git config core.fileMode false
+
+# 2. Conferir que não há nada pendente (a saída deve vir vazia)
+git status --short
+
+# 3. Enviar a develop para o remoto (hoje ela só existe na sua máquina)
+git push -u origin develop
+git push origin main --tags
+
+```
+Hoje o git status mostra scripts/gitflow.sh alterado só por causa da permissão do arquivo. O primeiro comando resolve isso, e sem ele o script se recusa a rodar.
+
+## Passo 3: sua primeira feature
+
+
+```bash
+# Criar a branch a partir da develop
+bash scripts/gitflow.sh feature start minha-feature
+
+# Trabalhar e commitar normalmente, quantas vezes precisar
+git add .
+git commit -m "feat: descrição do que foi feito"
+
+# Terminar: junta na develop e apaga a branch
+bash scripts/gitflow.sh feature finish minha-feature
+
+git push origin develop
+```
+
+## Passo 4: lançar uma versão
+
+```bash
+bash scripts/gitflow.sh release start 1.1.0    # já grava 1.1.0 no arquivo VERSION
+
+# Atualizar o CHANGELOG.md e commitar
+git commit -am "docs: changelog da versão 1.1.0"
+
+bash scripts/gitflow.sh release finish 1.1.0   # junta na main e na develop, cria a tag v1.1.0
+git push origin main develop --tags
+```
+
+## Passo 5: corrigir algo urgente em produção
+
+
+```bash
+bash scripts/gitflow.sh hotfix start 1.1.1
+
+# Fazer a correção e commitar
+git commit -am "fix: descrição da correção"
+
+bash scripts/gitflow.sh hotfix finish 1.1.1
+git push origin main develop --tags
+```
+
+## Passo 6: acompanhar o histórico
+
+```bash
+git log --oneline --graph --all --decorate
+```
