@@ -98,7 +98,7 @@ git flow hotfix finish 1.1.1
 git log --oneline --graph --all --decorate
 ```
 
-## Ver o começando a usar
+## Começando a usar
 
 ```bash
 
