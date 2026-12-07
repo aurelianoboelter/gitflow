@@ -72,7 +72,7 @@ git flow hotfix start 1.1.1
 git flow hotfix finish 1.1.1
 ```
 
-## Script auxiliar
+## Script auxiliar.
 
 `scripts/gitflow.sh` automatiza os passos acima sem precisar da extensão:
 
