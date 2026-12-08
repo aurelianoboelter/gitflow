@@ -1,5 +1,5 @@
 from pathlib import Path
-import datetime
+import sys
 
 VERSION = (Path(__file__).parent.parent / "VERSION").read_text().strip()
 
